@@ -193,5 +193,5 @@ npm run tipagem
 
 ## Uso de IA
 
-Durante o desenvolvimento, usei a IA como ferramenta de apoio para discutir soluções e revisar trechos de código. A IA também revisou a documentação, com atenção à clareza das instruções de instalação e execução, e ajudou a escrever alguns testes automatizados. Na etapa de validação, contei com esse apoio para executar a suíte de testes e identificar a causa de uma falha de conexão com o PostgreSQL.
+Durante o desenvolvimento, utilizei inteligência artificial como ferramenta de apoio na discussão de soluções, revisão de código e elaboração de alguns testes automatizados. A documentação foi inicialmente escrita por mim e posteriormente revisada com auxílio de IA para aprimorar a clareza e a precisão técnica das instruções de instalação e execução do projeto.
 
