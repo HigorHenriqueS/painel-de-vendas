@@ -16,7 +16,7 @@ O Laravel confere a assinatura do webhook ou o token da API antes de gravar a co
 
 ## O que você precisa para rodar
 
-Instale PHP 8.5 com `pdo_pgsql` e `bcmath`, Composer 2, Node.js 24 com npm e PostgreSQL. A loja WordPress é necessária para testar o webhook. Para conhecer as telas, dá para começar com as compras de exemplo.
+Instale PHP 8.5 com `pdo_pgsql` e `bcmath`, Composer 2, Node.js 24 com npm e PostgreSQL. Para conhecer as telas, dá para começar com as compras de exemplo. A loja WordPress entra no teste do envio automático. O recebimento do webhook também pode ser testado pelo Postman.
 
 | Área | Versões usadas na validação |
 |---|---|
@@ -114,7 +114,63 @@ O último recebimento aceito atualiza o cadastro associado ao CPF. Nome e e-mail
 
 ## Integrar o WooCommerce
 
-Prepare a loja em uma instalação separada de WordPress com PHP e `mysqli`, usando MySQL ou MariaDB. A aplicação Laravel usa seu próprio PostgreSQL. Use uma loja de teste e dados fictícios. Para uma loja em outra máquina, publique o endpoint em uma URL HTTPS acessível a ela.
+Você pode testar o recebimento do pedido pelo Postman ou usar uma loja WooCommerce para conferir o envio automático.
+
+### Testar o webhook pelo Postman
+
+Com o Laravel rodando, preencha `WOOCOMMERCE_SEGREDO` no `.env` com um segredo de teste. No Postman, crie e selecione um ambiente local com a variável `woocommerce_segredo` e coloque nela o mesmo valor.
+
+1. Crie uma requisição `POST http://127.0.0.1:8000/api/integracoes/woocommerce`.
+2. Em **Headers**, coloque `Content-Type: application/json` e `X-WC-Webhook-Topic: order.updated`. Em **Body → raw → JSON**, cole o pedido fictício abaixo.
+
+```json
+{
+    "id": 900001,
+    "status": "processing",
+    "currency": "BRL",
+    "date_created_gmt": "2026-12-09T16:00:00",
+    "discount_total": "5.00",
+    "total": "55.00",
+    "customer_note": "Pedido fictício para testar o webhook.",
+    "billing": {
+        "first_name": "Cliente",
+        "last_name": "Exemplo",
+        "email": "comprador@example.test",
+        "cpf": "123.456.789-09"
+    },
+    "line_items": [
+        {"product_id": 90001, "name": "Caderno", "quantity": 2, "total": "45.00"},
+        {"product_id": 90002, "name": "Caneta", "quantity": 1, "total": "10.00"}
+    ]
+}
+```
+
+3. Em **Scripts → Pre-request** (ou **Before request**), cole o script abaixo. Ele assina o JSON com o segredo do ambiente e coloca a assinatura no cabeçalho antes de enviar.
+
+```javascript
+const CryptoJS = pm.require('npm:crypto-js@4.2.0');
+const segredo = pm.environment.get('woocommerce_segredo');
+
+if (!segredo) {
+    throw new Error('Preencha woocommerce_segredo no ambiente ativo.');
+}
+
+const corpo = pm.variables.replaceIn(pm.request.body.raw);
+const assinatura = CryptoJS.HmacSHA256(corpo, segredo).toString(CryptoJS.enc.Base64);
+
+pm.request.headers.upsert({
+    key: 'X-WC-Webhook-Signature',
+    value: assinatura,
+});
+```
+
+4. Clique em **Send**. Para um ID novo, espere `201` com `situacao: registrada`. Envie de novo com o mesmo ID e espere `200` com `situacao: duplicada`. Em **Compras**, busque por `woocommerce:900001` e confira que existe uma única compra com dois itens. Se esse ID já estiver registrado, use outro número para repetir o teste desde o primeiro envio.
+
+Esse teste simula o envio da loja. Para conferir o disparo automático de um pedido real de teste, siga o passo a passo abaixo.
+
+### Testar o envio pela loja
+
+Use uma loja de teste em uma instalação separada de WordPress com PHP, `mysqli` e MySQL ou MariaDB. O painel usa seu próprio PostgreSQL. Se a loja estiver em outra máquina, use uma URL HTTPS que ela consiga acessar.
 
 1. Em uma loja WordPress separada, ative WooCommerce e Brazilian Market on WooCommerce. Configure o checkout clássico para solicitar CPF de pessoa física e use BRL.
 2. Em WooCommerce → Configurações → Avançado → Webhooks, crie um webhook ativo de **Pedido atualizado**. A URL de entrega termina em `/api/integracoes/woocommerce` e precisa ser alcançável pela loja. Use HTTPS para uma loja externa.
