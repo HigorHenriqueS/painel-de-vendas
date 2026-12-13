@@ -251,5 +251,5 @@ npm run tipagem
 
 ## Uso de IA
 
-Usei IA como apoio para discutir soluções, revisar trechos de código e ajudar com alguns testes. Também usei esse apoio para revisar o README que escrevi, principalmente os passos de instalação e de execução do projeto.
+Consultei a IA para tirar dúvidas pontuais durante o desenvolvimento, principalmente na instalação e configuração do WooCommerce local. Também pedi sugestões para alguns testes e para revisar trechos específicos do código e da documentação.
 
