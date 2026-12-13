@@ -16,7 +16,7 @@ O Laravel confere a assinatura do webhook ou o token da API antes de gravar a co
 
 ## O que você precisa para rodar
 
-Instale PHP 8.5 com `pdo_pgsql` e `bcmath`, Composer 2, Node.js 24 com npm e PostgreSQL. Para conhecer as telas, dá para começar com as compras de exemplo. A loja WordPress entra no teste do envio automático. O recebimento do webhook também pode ser testado pelo Postman.
+Instale PHP 8.5 com `pdo_pgsql` e `bcmath`, Composer 2, Node.js 24 com npm e PostgreSQL. Para conhecer o painel, comece com as compras de exemplo. Para testar a integração, use o Postman ou configure uma loja WooCommerce para ver os pedidos chegarem automaticamente.
 
 | Área | Versões usadas na validação |
 |---|---|
@@ -110,7 +110,7 @@ A primeira vez que você envia a compra, a API responde `201` com `situacao: reg
 
 Preencha `valor_total` com o valor final do pedido, já com o desconto aplicado. O total de cada item é calculado multiplicando a quantidade pelo valor unitário.
 
-O último recebimento aceito atualiza o cadastro associado ao CPF. Nome e e-mail ficam registrados também na compra para preservar o histórico. Produtos com `id_externo` preservam sua identidade quando o nome muda. Sem esse identificador, nomes equivalentes em caixa e espaços são agrupados no catálogo da API.
+Quando chega uma compra nova, o painel atualiza o cadastro do cliente pelo CPF. A compra também guarda o nome e o e-mail informados naquele pedido. Se você enviar um `id_externo` para o produto, o painel consegue reconhecer o mesmo produto mesmo depois de uma mudança de nome. Sem esse ID, a API agrupa os produtos pelo nome, ignorando diferenças de maiúsculas, minúsculas e espaços.
 
 ## Integrar o WooCommerce
 
@@ -166,11 +166,11 @@ pm.request.headers.upsert({
 
 4. Clique em **Send**. Para um ID novo, espere `201` com `situacao: registrada`. Envie de novo com o mesmo ID e espere `200` com `situacao: duplicada`. Em **Compras**, busque por `woocommerce:900001` e confira que existe uma única compra com dois itens. Se esse ID já estiver registrado, use outro número para repetir o teste desde o primeiro envio.
 
-Esse teste simula o envio da loja. Para conferir o disparo automático de um pedido real de teste, siga o passo a passo abaixo.
+Esse teste simula o envio da loja. Para ver o WooCommerce enviar um pedido de teste automaticamente, siga os passos abaixo.
 
 ### Testar o envio pela loja
 
-Para validar o envio automático dos pedidos, usamos uma loja WooCommerce de teste em ambiente local. Durante a configuração da loja online, optamos por seguir com a instalação local para testar a integração sem configurar meios de pagamento nem realizar transações reais. Para testar apenas o recebimento do webhook, siga o exemplo com Postman na seção anterior.
+Durante a configuração da loja online, a plataforma solicitou um pagamento para a conta e havia um prazo de espera pelo retorno. Como não sabíamos se essas etapas eram habituais, preferimos usar uma loja WooCommerce de teste em ambiente local, que também atende ao requisito de integração do desafio. Para testar apenas o recebimento do webhook, siga o exemplo com Postman na seção anterior.
 
 Use uma loja de teste em uma instalação separada de WordPress com PHP, `mysqli` e MySQL ou MariaDB. O painel usa seu próprio PostgreSQL. Se a loja estiver em outra máquina, use uma URL HTTPS que ela consiga acessar.
 
@@ -201,7 +201,7 @@ Em Visão geral, Compras e Relatórios, use **Compras a partir de** e **Compras 
 
 ## Rotas usadas pelo painel
 
-As consultas usam a sessão do painel. O cliente JavaScript chama os endpoints na mesma origem após o login. Sem sessão, a API retorna `401`. Em uma consulta paginada, `data` contém os registros e `meta` traz `current_page`, `last_page`, `per_page` e `total`.
+Para testar essas rotas, entre no painel primeiro. Se a sessão estiver expirada ou ausente, a resposta é `401`. Nas consultas com paginação, os resultados vêm em `data` e os dados da página em `meta`.
 
 | Consulta | Endpoint | Parâmetros |
 |---|---|---|
@@ -251,5 +251,5 @@ npm run tipagem
 
 ## Uso de IA
 
-Durante o desenvolvimento, utilizei inteligência artificial como ferramenta de apoio na discussão de soluções, revisão de código e elaboração de alguns testes automatizados. A documentação foi inicialmente escrita por mim e posteriormente revisada com auxílio de IA para aprimorar a clareza e a precisão técnica das instruções de instalação e execução do projeto.
+Usei IA como apoio para discutir soluções, revisar trechos de código e ajudar com alguns testes. Também usei esse apoio para revisar o README que escrevi, principalmente os passos de instalação e de execução do projeto.
 
