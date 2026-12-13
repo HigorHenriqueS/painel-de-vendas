@@ -135,7 +135,7 @@ Exemplo de resposta ao registrar a compra pela API. No webhook, a referência se
 
 - **Visão geral** mostra os indicadores e gráficos de venda. Com as duas datas preenchidas, o card **Total de compras** compara o valor com o período anterior de mesma duração.
 - **Compras** permite buscar por período, cliente, código de referência ou total da compra. Digite o nome, CPF ou e-mail atual no seletor e escolha o cliente. A listagem mostra todas as compras dele que correspondem aos filtros, inclusive pedidos feitos com um e-mail anterior. Clique no cabeçalho da coluna para ordenar e na referência da compra para ver os itens e valores.
-- **Clientes** mostra o cadastro atual ao clicar no nome. Use **Ver compras** para abrir o histórico. No detalhe da compra, o nome e o e-mail são os que ficaram registrados no pedido.
+- **Clientes** permite buscar por nome e pelo total das compras. Clique no nome para abrir o cadastro atual ou em **Ver compras** para abrir o histórico. No detalhe da compra, o nome e o e-mail são os que ficaram registrados no pedido.
 - **Produtos** mostra quantas unidades foram vendidas, o total e a média por compra. Dá para buscar pelo nome, pelo valor total vendido ou pelos dois juntos.
 - **Relatórios** mostra o resumo das vendas e permite alternar entre **Por cliente** e **Por produto**. Clique em **Buscar** para aplicar os filtros e depois em **Exportar PDF** para baixar o relatório.
 
@@ -149,7 +149,7 @@ As consultas usam a sessão do painel. O cliente JavaScript chama os endpoints n
 |---|---|---|
 | Compras | `GET /consultas/compras` | `codigo_referencia`, `nome_cliente` parcial, `email_cliente` exato, `cpf`, `data_compra`, `valor_total` exato, `ordenar_por`, `direcao`, `page`, `por_pagina` |
 | Detalhe | `GET /consultas/compras/{id}` | ID interno da compra |
-| Clientes | `GET /consultas/clientes` | `busca` por nome ou prefixo de CPF, com ou sem pontuação, `page`, `por_pagina`. Com `para_selecao=1`, aceita também e-mail e retorna nome, CPF e e-mail |
+| Clientes | `GET /consultas/clientes` | `busca` por nome ou prefixo de CPF, com ou sem pontuação, `valor_total` exato, `page`, `por_pagina`. Com `para_selecao=1`, aceita também e-mail e retorna nome, CPF e e-mail |
 | Cadastro do cliente | `GET /consultas/clientes/{id}` | ID do cliente. Retorna o cadastro atual no modal de Clientes |
 | Produtos | `GET /consultas/produtos` | `busca` por nome, `valor_total` exato, `page`, `por_pagina` |
 | Resumo | `GET /consultas/indicadores` | Quantidades, valores, descontos e série diária |

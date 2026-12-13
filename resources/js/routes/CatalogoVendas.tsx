@@ -31,13 +31,11 @@ export default function CatalogoVendas({ catalogo }: { catalogo: Catalogo }) {
                     <input id="busca-catalogo" name="busca" type="search" maxLength={255}
                         className="form-control" />
                 </div>
-                {catalogo === 'produtos' && (
-                    <div>
-                        <label htmlFor="valor-total-produto" className="form-label">Valor total (R$)</label>
-                        <input id="valor-total-produto" name="valor_total" type="number" min="0" step="0.01"
-                            className="form-control" />
-                    </div>
-                )}
+                <div>
+                    <label htmlFor="valor-total-catalogo" className="form-label">Valor total (R$)</label>
+                    <input id="valor-total-catalogo" name="valor_total" type="number" min="0" step="0.01"
+                        className="form-control" />
+                </div>
                 <div className="acoes-filtros">
                     <button type="submit" className="btn botao-primario">Buscar</button>
                     <button type="reset" className="btn btn-outline-secondary">Limpar</button>

@@ -116,6 +116,11 @@ class ConsultaPainelTest extends TestCase
             ->assertJsonPath('data.0.valor_medio', '42.50')
             ->assertJsonMissingPath('data.0.cpf');
         $this->getJson('/consultas/clientes?busca=%25')->assertOk()->assertJsonPath('meta.total', 0);
+        $this->getJson('/consultas/clientes?busca=exemplo&valor_total=85.00')->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.nome', 'Cliente Exemplo A');
+        $this->getJson('/consultas/clientes?busca=exemplo+a&valor_total=80.00')->assertOk()
+            ->assertJsonPath('meta.total', 0);
         $this->getJson('/consultas/clientes?'.http_build_query(['busca' => 'CLIENTE.A@EXAMPLE.TEST', 'para_selecao' => 1]))
             ->assertOk()->assertJsonPath('meta.total', 1)
             ->assertJsonPath('data.0.nome', 'Cliente Exemplo A')

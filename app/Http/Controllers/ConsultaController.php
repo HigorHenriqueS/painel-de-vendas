@@ -84,6 +84,7 @@ class ConsultaController extends Controller
         $dados = $this->validar($requisicao, [
             'busca' => ['nullable', 'string', 'max:255'],
             'para_selecao' => ['sometimes', 'boolean'],
+            'valor_total' => ['nullable', 'numeric', 'regex:/^\d{1,22}(?:\.\d{1,2})?$/D'],
         ]);
         $para_selecao = $requisicao->boolean('para_selecao');
         $consulta = Cliente::query()
@@ -112,6 +113,10 @@ class ConsultaController extends Controller
                     $cliente->orWhere('clientes.cpf', 'like', $cpf.'%');
                 }
             });
+        }
+
+        if (isset($dados['valor_total'])) {
+            $consulta->whereRaw('COALESCE(totais.valor_total, 0) = ?', [$dados['valor_total']]);
         }
 
         if (isset($dados['cliente_id'])) {
