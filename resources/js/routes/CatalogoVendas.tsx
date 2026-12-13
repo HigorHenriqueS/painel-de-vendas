@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import TabelaCatalogo, { type Catalogo } from '../components/TabelaCatalogo';
 import DetalhesCliente from '../components/DetalhesCliente';
-import FiltroPeriodo from '../components/FiltroPeriodo';
 import { lerFiltros } from '../consultas';
 
 export default function CatalogoVendas({ catalogo }: { catalogo: Catalogo }) {
@@ -27,7 +26,6 @@ export default function CatalogoVendas({ catalogo }: { catalogo: Catalogo }) {
         <>
             <h1 className="mb-4">{titulo}</h1>
             <form className="quadro-vendas filtros-vendas p-3 mb-4" onSubmit={pesquisarCatalogo} onReset={limparFiltros}>
-                {catalogo === 'clientes' && <FiltroPeriodo />}
                 <div className="busca-nome-catalogo">
                     <label htmlFor="busca-catalogo" className="form-label">Buscar por nome</label>
                     <input id="busca-catalogo" name="busca" type="search" maxLength={255}

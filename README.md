@@ -139,7 +139,7 @@ Exemplo de resposta ao registrar a compra pela API. No webhook, a referência se
 - **Produtos** mostra quantas unidades foram vendidas, o total e a média por compra. Dá para buscar pelo nome, pelo valor total vendido ou pelos dois juntos.
 - **Relatórios** mostra o resumo das vendas e permite alternar entre **Por cliente** e **Por produto**. Clique em **Buscar** para aplicar os filtros e depois em **Exportar PDF** para baixar o relatório.
 
-Em Visão geral, Compras, Clientes e Relatórios, use **Compras a partir de** e **Compras até** para escolher o período. Dá para preencher só uma das datas. Para consultar um dia, coloque a mesma data nos dois campos. As tabelas mostram até 10 registros por página.
+Em Visão geral, Compras e Relatórios, use **Compras a partir de** e **Compras até** para escolher o período. Dá para preencher só uma das datas. Para consultar um dia, coloque a mesma data nos dois campos. As tabelas mostram até 10 registros por página.
 
 ## Rotas usadas pelo painel
 
