@@ -170,6 +170,8 @@ Esse teste simula o envio da loja. Para conferir o disparo automático de um ped
 
 ### Testar o envio pela loja
 
+Para validar o envio automático dos pedidos, usamos uma loja WooCommerce de teste em ambiente local. Durante a configuração da loja online, optamos por seguir com a instalação local para testar a integração sem configurar meios de pagamento nem realizar transações reais. Para testar apenas o recebimento do webhook, siga o exemplo com Postman na seção anterior.
+
 Use uma loja de teste em uma instalação separada de WordPress com PHP, `mysqli` e MySQL ou MariaDB. O painel usa seu próprio PostgreSQL. Se a loja estiver em outra máquina, use uma URL HTTPS que ela consiga acessar.
 
 1. Em uma loja WordPress separada, ative WooCommerce e Brazilian Market on WooCommerce. Configure o checkout clássico para solicitar CPF de pessoa física e use BRL.
